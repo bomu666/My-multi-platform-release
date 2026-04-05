@@ -5,11 +5,11 @@ description: "Publishes content to multiple social media platforms. Invoke when 
 
 # Multi-Platform Publisher
 
-Publishes content to multiple social media platforms including Douyin, Xiaohongshu, WeChat Official Account, Weibo, and Kuaishou.
+Publishes content to multiple social media platforms including Douyin, Xiaohongshu, WeChat Official Account, Weibo, Kuaishou, and Bilibili.
 
 ## Features
 
-- One-click publishing to 5 major platforms
+- One-click publishing to 6 major platforms
 - Browser automation with Playwright
 - Login state persistence
 - Platform-specific content formatting
@@ -21,7 +21,7 @@ Publishes content to multiple social media platforms including Douyin, Xiaohongs
    py multi_platform_publisher.py
    ```
 
-2. Select option 7 to log in to all platforms first
+2. Select option 8 to log in to all platforms first
 3. Then select platforms to publish
 
 ## Supported Platforms
@@ -33,3 +33,4 @@ Publishes content to multiple social media platforms including Douyin, Xiaohongs
 | 微信公众号 | https://mp.weixin.qq.com |
 | 微博 | https://weibo.com |
 | 快手 | https://cp.kuaishou.com |
+| B站 | https://member.bilibili.com |

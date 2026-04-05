@@ -8,6 +8,7 @@
 - 微信公众号
 - 微博
 - 快手
+- B站
 
 ## 安装依赖
 
@@ -36,8 +37,14 @@ py multi_platform_publisher.py
 | 微信公众号 | https://mp.weixin.qq.com |
 | 微博 | https://weibo.com |
 | 快手 | https://cp.kuaishou.com |
+| B站 | https://member.bilibili.com |
 
 ## 注意事项
 
 - 首次使用需要在浏览器中登录各平台账号
 - 登录信息会保存在 `browser_data/` 目录，请勿提交到公开仓库
+
+## 参考项目
+
+- [MediaPublishPlatform](https://gitee.com/yubiao136/MediaPublishPlatform) - 多平台自媒体发布平台
+- [social-auto-upload](https://gitee.com/hy2015/social-auto-upload) - 多平台视频自动发布工具

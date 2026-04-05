@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 多平台自媒体一键发布工具
-支持：抖音、小红书、微信公众号、微博、快手
+支持：抖音、小红书、微信公众号、微博、快手、B站
 """
 
 import asyncio
@@ -112,6 +112,35 @@ CONTENT = {
 #老歌 #日语歌 #柴田淳 #星の余韻""",
         "image": str(Path(__file__).parent / "星の余韻_封面.jpg"),
     },
+    "bilibili": {
+        "title": "这首20年前的日语歌，听完想抬头看星星",
+        "body": """今天被这首《星の余韻》狠狠治愈了
+
+柴田淳的声音真的太温柔了，像月光一样轻轻洒下来～
+
+这首歌收录在她2002年的专辑《オルトの雲》里，整整20多年过去了，现在听依然能感受到那种细腻的情感。
+
+歌词里写着：
+
+"もし今見てる星が存在しないなら、あなたが見てる星はあるのかな"
+
+如果我此刻看见的星星已经不存在了，那你看见的那颗还在吗？
+
+这种关于时空、思念的浪漫，真的太戳人了！
+
+还有这句：
+
+"幾千の愛の言葉くれるのなら、その言葉を言い終えるまでの時間、默ってただ鄰りに座っててくれるほうが今はずっと嬉しいけど"
+
+比起千言万语，我更想要你安静地坐在我身边...
+
+推荐大家在夜晚戴着耳机听，看着窗外的星空，感觉整个人都被温柔包围了～
+
+你们还有什么私藏的日语老歌吗？评论区告诉我呀！
+
+#柴田淳 #星の余韻 #日语老歌 #治愈系音乐 #私藏歌单 #夜晚听歌 #音乐分享 #宝藏歌曲""",
+        "image": str(Path(__file__).parent / "星の余韻_封面.jpg"),
+    },
 }
 
 # 平台登录地址
@@ -121,6 +150,7 @@ PLATFORM_URLS = {
     "wechat": "https://mp.weixin.qq.com",
     "weibo": "https://weibo.com",
     "kuaishou": "https://cp.kuaishou.com",
+    "bilibili": "https://member.bilibili.com",
 }
 
 
@@ -156,6 +186,7 @@ class MultiPlatformPublisher:
             ("微信公众号", PLATFORM_URLS["wechat"]),
             ("微博", PLATFORM_URLS["weibo"]),
             ("快手", PLATFORM_URLS["kuaishou"]),
+            ("B站", PLATFORM_URLS["bilibili"]),
         ]
         
         for name, url in platforms:
@@ -399,6 +430,40 @@ class MultiPlatformPublisher:
         finally:
             await page.close()
 
+    async def publish_to_bilibili(self):
+        print("\n" + "=" * 50)
+        print("  B站发布")
+        print("=" * 50)
+        
+        page = await self.browser.new_page()
+        
+        try:
+            print("正在打开B站创作中心...")
+            await page.goto("https://member.bilibili.com/platform/home", timeout=60000)
+            await page.wait_for_timeout(3000)
+            
+            print("\n请确保已登录B站账号！")
+            print("如果未登录，请在浏览器中登录...")
+            
+            input("\n登录完成后按回车继续...")
+            
+            content = CONTENT["bilibili"]
+            
+            print("\n正在填写内容...")
+            
+            print("内容已准备就绪！")
+            print(f"\n标题: {content['title']}")
+            print(f"正文: {content['body'][:50]}...")
+            
+            print("\n请在浏览器中手动完成发布操作。")
+            print("提示：B站需要上传视频文件，请手动操作。")
+            input("\n发布完成后按回车继续...")
+            
+        except Exception as e:
+            print(f"错误: {e}")
+        finally:
+            await page.close()
+
 
 async def main():
     print("\n" + "=" * 50)
@@ -410,8 +475,9 @@ async def main():
     print("  3. 微信公众号")
     print("  4. 微博")
     print("  5. 快手")
-    print("  6. 全部发布")
-    print("  7. 浏览器登录模式（先登录各平台）")
+    print("  6. B站")
+    print("  7. 全部发布")
+    print("  8. 浏览器登录模式（先登录各平台）")
     print("  0. 退出")
     print()
     
@@ -421,7 +487,7 @@ async def main():
         await publisher.init()
         
         while True:
-            choice = input("\n请选择要发布的平台 (0-7): ").strip()
+            choice = input("\n请选择要发布的平台 (0-8): ").strip()
             
             if choice == "0":
                 break
@@ -436,12 +502,15 @@ async def main():
             elif choice == "5":
                 await publisher.publish_to_kuaishou()
             elif choice == "6":
+                await publisher.publish_to_bilibili()
+            elif choice == "7":
                 await publisher.publish_to_douyin()
                 await publisher.publish_to_xiaohongshu()
                 await publisher.publish_to_wechat()
                 await publisher.publish_to_weibo()
                 await publisher.publish_to_kuaishou()
-            elif choice == "7":
+                await publisher.publish_to_bilibili()
+            elif choice == "8":
                 await publisher.open_all_platforms_for_login()
             else:
                 print("无效选择，请重新输入")
