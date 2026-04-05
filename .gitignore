@@ -1,0 +1,18 @@
+# 浏览器数据（包含登录信息，不要提交）
+browser_data/
+browsers/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
